@@ -1,0 +1,15 @@
+# Variables privadas
+config/.env.dev
+config/.env.prod
+
+# Dart
+.dart_tool/
+.packages
+build/
+coverage/
+
+# Temporales y sistema operativo
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

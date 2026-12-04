@@ -1,0 +1,8 @@
+# Datos de PostgreSQL (los crea el contenedor)
+data/
+
+# Dependencias de Node
+node_modules/
+
+# Archivos comprimidos
+*.zip

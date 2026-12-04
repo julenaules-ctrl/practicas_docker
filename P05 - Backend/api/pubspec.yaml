@@ -1,0 +1,12 @@
+name: backend_docker_api
+description: API REST didactica desarrollada con Dart y Shelf.
+version: 1.0.0
+
+publish_to: none
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+dependencies:
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5

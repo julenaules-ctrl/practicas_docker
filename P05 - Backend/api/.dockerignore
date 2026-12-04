@@ -1,0 +1,8 @@
+.dart_tool/
+build/
+coverage/
+.git/
+.env
+.env.*
+*.log
+*.tmp

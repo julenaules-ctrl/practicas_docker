@@ -1,0 +1,84 @@
+# Fase 3 — Pruebas iniciales de la API Dart en Docker
+
+Este documento reúne únicamente los comandos básicos para construir, arrancar y probar el contenedor de desarrollo.
+
+> Ejecuta los comandos desde la carpeta raíz `backend-docker/`. Antes de hacerlo deben estar terminados la API de la fase 2 y `api/Dockerfile`.
+
+## 1. Comprobar Docker
+
+```bash
+docker --version
+docker compose version
+docker info
+```
+
+## 2. Construir la imagen de desarrollo
+
+```bash
+docker build -t backend-api:dev ./api
+```
+
+## 3. Arrancar la API con el código del equipo montado
+
+El montaje permite que el contenedor vea los cambios realizados en los archivos Dart. Los volúmenes separados conservan las dependencias y la caché entre arranques.
+
+```bash
+docker run -d \\
+  --name backend-api-dev \\
+  -p 8080:8080 \\
+  --mount "type=bind,source=$(pwd)/api,target=/app" \\
+  --mount type=volume,source=backend-dart-tool,target=/app/.dart_tool \\
+  --mount type=volume,source=backend-pub-cache,target=/root/.pub-cache \\
+  backend-api:dev
+```
+
+Para que este comando funcione, el Dockerfile debe establecer `/app` como directorio de trabajo y arrancar `bin/dev.dart` después de ejecutar `dart pub get`. El servidor debe escuchar en `0.0.0.0:8080` y activar `shelf_hotreload` con el servicio VM de Dart.
+
+## 4. Consultar los registros
+
+```bash
+docker logs -f backend-api-dev
+```
+
+Pulsa `Ctrl+C` para salir de la consulta de registros; el contenedor seguirá ejecutándose.
+
+## 5. Probar los endpoints
+
+En otra terminal:
+
+```bash
+curl -i http://localhost:8080/api/health
+curl -i http://localhost:8080/api/hello
+```
+
+También puedes abrir esas direcciones en el navegador.
+
+## 6. Comprobar el hot reload
+
+1. Mantén el contenedor en ejecución.
+2. Modifica el texto devuelto por uno de los endpoints en el código Dart.
+3. Guarda el archivo.
+4. Repite la petición `curl` y comprueba el cambio.
+
+Si no se refleja, revisa los registros del contenedor y comprueba que `shelf_hotreload` está integrado en `dev.dart` y que el código está montado en `/app`.
+
+## 7. Detener y eliminar el contenedor
+
+```bash
+docker stop backend-api-dev
+docker rm backend-api-dev
+```
+
+Los volúmenes de dependencias se conservan. Para eliminarlos expresamente:
+
+```bash
+docker volume rm backend-dart-tool backend-pub-cache
+```
+
+No ejecutes el último comando mientras quieras conservar la caché de Dart.
+
+## Notas
+
+- Estos comandos prueban únicamente la API Dart. PostgreSQL, MongoDB y los clientes web se incorporarán en las fases posteriores.
+- Si cambias el Dockerfile o necesitas reconstruir la imagen, elimina el contenedor anterior y repite la construcción.
+- El hot reload no sustituye las migraciones de bases de datos ni garantiza que todos los cambios estructurales puedan aplicarse sin reiniciar la aplicación.

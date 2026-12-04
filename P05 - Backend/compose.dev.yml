@@ -1,0 +1,65 @@
+name: backend-dev
+
+services:
+
+  # API REST desarrollada en Dart
+  api:
+
+    # Nombre de la imagen
+    image: backend-docker-api:dev
+
+    # Construcción de la imagen
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+
+    # Directorio de trabajo
+    working_dir: /app
+
+    # Usuario del ordenador anfitrión
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+
+    # Variables de entorno
+    environment:
+      PORT: "8080"
+      PUB_CACHE: /opt/dart-pub-cache
+
+    # Inicialización y hot reload
+    command:
+      - sh
+      - -c
+      - dart pub get && dart run --enable-vm-service bin/dev.dart
+
+    # Publicación del puerto
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    # Montajes
+    volumes:
+
+      # Código fuente
+      - type: bind
+        source: ./api
+        target: /app
+        bind:
+          create_host_path: false
+
+      # Dependencias Dart
+      - type: volume
+        source: dart_tool
+        target: /app/.dart_tool
+
+      # Caché de paquetes
+      - type: volume
+        source: pub_cache
+        target: /opt/dart-pub-cache
+
+
+# Volúmenes persistentes
+volumes:
+
+  dart_tool:
+
+  pub_cache:
+
+  
