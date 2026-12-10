@@ -1,12 +1,18 @@
-# Variables privadas
-config/.env.dev
-config/.env.prod
+# Variables de entorno reales
+#config/.env.*
+
+# Plantillas de configuración
+#!config/*.example
 
 # Dart
-.dart_tool/
-.packages
-build/
-coverage/
+api/.dart_tool/
+api/.packages
+api/build/
+api/pubspec.lock
+#.dart_tool/
+#.packages
+#build/
+#coverage/
 
 # Temporales y sistema operativo
 *.log

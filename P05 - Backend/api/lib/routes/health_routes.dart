@@ -23,4 +23,13 @@ void registerHealthRoutes(Router router) {
       'framework': 'Shelf',
     });
   });
+
+  // Mensaje de despedida.
+  router.get('/api/bye', (Request request) {
+
+    return jsonResponse({
+      'message': 'Adiós desde nuestra API REST en Dart',
+      'framework': 'Shelf',
+    });
+  });
 }
