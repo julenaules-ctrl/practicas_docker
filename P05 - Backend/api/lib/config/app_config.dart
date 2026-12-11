@@ -7,25 +7,12 @@ class AppConfig {
   final String postgresUsername;
   final String postgresPassword;
 
-  final String mongoHost;
-  final int mongoPort;
-  final String mongoDatabase;
-  final String mongoAuthDatabase;
-  final String mongoUsername;
-  final String mongoPassword;
-
   const AppConfig._({
     required this.postgresHost,
     required this.postgresPort,
     required this.postgresDatabase,
     required this.postgresUsername,
     required this.postgresPassword,
-    required this.mongoHost,
-    required this.mongoPort,
-    required this.mongoDatabase,
-    required this.mongoAuthDatabase,
-    required this.mongoUsername,
-    required this.mongoPassword,
   });
 
   // Leer y validar las variables de entorno.
@@ -38,13 +25,6 @@ class AppConfig {
       postgresDatabase: _required(env, 'POSTGRES_DB'),
       postgresUsername: _required(env, 'POSTGRES_APP_USER'),
       postgresPassword: _required(env, 'POSTGRES_APP_PASSWORD'),
-
-      mongoHost: _required(env, 'MONGO_HOST'),
-      mongoPort: _port(env, 'MONGO_PORT'),
-      mongoDatabase: _required(env, 'MONGO_INITDB_DATABASE'),
-      mongoAuthDatabase: _required(env, 'MONGO_AUTH_DATABASE'),
-      mongoUsername: _required(env, 'MONGO_APP_USER'),
-      mongoPassword: _required(env, 'MONGO_APP_PASSWORD'),
     );
   }
 

@@ -2,12 +2,15 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import 'routes/health_routes.dart';
-import 'routes/user_routes.dart';
+import 'routes/artist_routes.dart';
+import 'routes/painting_routes.dart';
 
-import 'services/users_service.dart';
+import 'services/artists_service.dart';
+import 'services/paintings_service.dart';
 
 Handler createHandler({
-  required UsersService usersService,
+  required ArtistsService artistsService,
+  required PaintingsService paintingsService,
 }) {
   // Crear el router.
   final router = Router(
@@ -22,10 +25,8 @@ Handler createHandler({
   // Registrar las rutas.
   registerHealthRoutes(router);
 
-  registerUserRoutes(
-    router,
-    usersService,
-  );
+  registerArtistRoutes(router, artistsService, paintingsService);
+  registerPaintingRoutes(router, paintingsService);
 
   // Construir la aplicación Shelf.
   return const Pipeline()
